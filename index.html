@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>開発クエスト｜開発・インフラ・業界用語を10ステージで学び直す</title>
+<meta name="description" content="Webの仕組みからインフラ、AIアプリ、開発案件の言葉まで。動画・用語・クイズ・ボス戦でクリアしていく学習ページ。">
+<style>
+:root{--bg:#F5F3EC;--card:#fff;--ink:#17202B;--sub:#5B6676;--line:#E3DFD3;--blue:#2457F5;--blue2:#E8EEFF;--gold:#E79B00;--gold2:#FFF4D6;--green:#0F9A63;--green2:#E2F6EC;--red:#D6453D;--red2:#FDECEA;--lock:#B9B4A6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 96px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:900;font-size:17px;letter-spacing:.02em;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--blue)}
+.lv{flex:1;min-width:0}
+.lv-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--sub)}
+.lv-row span{white-space:nowrap}
+.lv-name{font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:#E1DCCF;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5B8CFF);border-radius:99px;transition:width .5s}
+.navbtn{font-size:13px;font-weight:700;padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#fff;white-space:nowrap;text-decoration:none;color:var(--ink)}
+/* hero */
+.hero{margin:20px 0 8px;padding:22px 20px;background:var(--ink);color:#fff;border-radius:20px}
+.hero h1{margin:0 0 6px;font-size:24px;line-height:1.35;font-weight:900}
+.hero p{margin:0;color:#C6CEDA;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.2;font-weight:900}
+.stat small{font-size:11px;color:#C6CEDA}
+.cta{display:block;width:100%;margin-top:14px;padding:14px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;text-align:center;text-decoration:none}
+.how{margin:14px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.how b{display:block;margin-bottom:4px}
+.how ol{margin:0;padding-left:20px;color:var(--sub)}
+h2.sec{font-size:15px;margin:28px 0 10px;color:var(--sub);font-weight:800;letter-spacing:.04em}
+/* map */
+.map{position:relative;display:grid;gap:12px}
+.node{display:flex;gap:14px;align-items:stretch;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.node:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(23,32,43,.08)}
+.node.locked{background:#EFECE3;color:#8C8778;pointer-events:none}
+.node.cleared{border-color:#BFE6D2;background:linear-gradient(0deg,#fff,#F4FBF7)}
+.node.current{border:2px solid var(--blue);box-shadow:0 6px 18px rgba(36,87,245,.14)}
+.num{flex:0 0 54px;height:54px;border-radius:14px;background:var(--blue2);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:22px;line-height:1}
+.num small{font-size:9px;letter-spacing:.08em;font-weight:800;margin-bottom:2px}
+.locked .num{background:#E0DCD0;color:var(--lock)}
+.cleared .num{background:var(--green2);color:var(--green)}
+.nb{flex:1;min-width:0}
+.nb h3{margin:0;font-size:17px;line-height:1.4}
+.nb p{margin:2px 0 6px;font-size:13px;color:var(--sub)}
+.locked .nb p{color:#9E9989}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px}
+.chip{padding:2px 8px;border-radius:99px;background:#F0EDE4;color:var(--sub);font-weight:700;white-space:nowrap}
+.chip.ok{background:var(--green2);color:var(--green)}
+.chip.now{background:var(--blue);color:#fff}
+.logos{display:flex;gap:8px;align-items:center;margin-left:auto}
+.logos img{height:18px;width:auto;max-width:54px;display:block}
+.locked .logos{opacity:.35;filter:grayscale(1)}
+.mini{height:5px;background:#ECE8DC;border-radius:9px;margin-top:8px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--green);border-radius:9px}
+/* stage */
+.back{display:inline-block;margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none}
+.shead{padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.shead .k{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.1em}
+.shead h1{margin:2px 0 4px;font-size:24px;line-height:1.35}
+.shead .sub{margin:0;color:var(--sub);font-size:14px}
+.goal{margin-top:12px;padding:10px 12px;background:var(--gold2);border-radius:10px;font-size:14px}
+.goal b{color:#8A5B00}
+.shead .logos{margin:12px 0 0;justify-content:flex-start}
+.shead .logos img{height:22px;max-width:70px}
+.tabs{position:sticky;top:57px;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px -4px 14px;padding:8px 4px;background:rgba(245,243,236,.96)}
+.tab{padding:9px 4px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;text-align:center;text-decoration:none;color:var(--sub);line-height:1.3}
+.tab small{display:block;font-size:10px;font-weight:700;color:#9AA3B0}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.on small{color:#B9C2CF}
+.tab.done small{color:var(--green)}
+.tab.on.done small{color:#7FE0B4}
+.lead{font-size:14px;color:var(--sub);margin:0 0 12px}
+/* video */
+.vcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.vcard.watched{border-color:#BFE6D2}
+.player{position:relative;aspect-ratio:16/9;background:#0E141B;display:block;width:100%}
+.player img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:rgba(214,35,35,.94);display:flex;align-items:center;justify-content:center}
+.play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px}
+.vb{padding:12px 14px 14px}
+.vb h4{margin:6px 0 2px;font-size:15px;line-height:1.5}
+.vb .ch{font-size:12px;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--red2);color:var(--red)}
+.tag.opt{background:#F0EDE4;color:var(--sub)}
+.vrow{display:flex;gap:8px;margin-top:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--green2);color:var(--green)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.sm{padding:8px 12px;font-size:13px}
+.xp{font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap}
+/* terms */
+.term{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.term.got{border-color:#BFE6D2}
+.term summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+.term summary::-webkit-details-marker{display:none}
+.term .tt{flex:1;min-width:0}
+.term .tt b{display:block;font-size:16px;line-height:1.45}
+.term .tt span{font-size:14px;color:var(--sub);display:block}
+.dot{flex:0 0 22px;height:22px;margin-top:3px;border-radius:50%;border:2px solid #D5D0C2;display:flex;align-items:center;justify-content:center}
+.got .dot{background:var(--green);border-color:var(--green)}
+.got .dot:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.tbody{padding:0 14px 14px 46px;font-size:14px}
+.kv{margin:0 0 8px}
+.kv dt{font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+.kv dd{margin:0}
+.kv.biz dt{color:#8A5B00}
+.kv.biz dd{background:var(--gold2);border-radius:8px;padding:6px 10px;font-weight:600}
+/* quiz */
+.qbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.qn{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.08em}
+.qq{font-size:17px;font-weight:800;line-height:1.6;margin:4px 0 14px;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-bottom:9px;font-size:15px;line-height:1.55}
+.opt:hover{border-color:#B8C6F5}
+.opt.right{border-color:var(--green);background:var(--green2);font-weight:700}
+.opt.wrong{border-color:var(--red);background:var(--red2)}
+.opt.dim{opacity:.55}
+.fb{margin:12px 0;padding:12px 14px;border-radius:12px;font-size:14px}
+.fb.good{background:var(--green2)}.fb.bad{background:var(--red2)}
+.fb b{display:block;font-size:15px}
+.result{text-align:center;padding:10px 0}
+.result .big{font-size:52px;font-weight:900;line-height:1.1}
+.result .big small{font-size:20px;color:var(--sub)}
+/* boss */
+.bossq{background:var(--ink);color:#fff;border-radius:18px;padding:18px}
+.bossq .k{font-size:12px;font-weight:900;color:#FFC94A;letter-spacing:.1em}
+.bossq p{margin:6px 0 0;font-size:16px;font-weight:700;line-height:1.7;white-space:pre-wrap}
+.bossq pre{font-size:13px;background:rgba(255,255,255,.08);padding:10px;border-radius:8px;overflow:auto}
+textarea{width:100%;min-height:170px;margin-top:12px;padding:13px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;line-height:1.7;background:#fff;resize:vertical}
+textarea:focus{outline:none;border-color:var(--blue)}
+.count{font-size:12px;color:var(--sub);text-align:right;margin:2px 2px 10px}
+.model{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;font-size:15px}
+.model h4{margin:0 0 6px;font-size:13px;color:var(--blue);letter-spacing:.06em}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--green)}
+.note{font-size:12px;color:var(--sub);margin:8px 0 0}
+/* dex */
+.search{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#fff;margin:6px 0 14px}
+.dexh{font-size:12px;font-weight:900;color:var(--sub);margin:18px 0 8px;letter-spacing:.06em}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(23,32,43,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.ovc{background:#fff;border-radius:22px;padding:28px 22px;max-width:380px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.ovc .k{font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--gold)}
+.ovc h2{margin:4px 0 6px;font-size:28px;line-height:1.3}
+.ovc p{margin:0 0 16px;color:var(--sub);font-size:14px}
+.medal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#E79B00);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff;box-shadow:0 8px 20px rgba(231,155,0,.35)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:99px;animation:up .3s;white-space:nowrap}
+.toast b{color:#FFC94A}
+@keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;font-size:14px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.panel textarea{min-height:90px;font-size:12px;word-break:break-all}
+.foot{margin-top:34px;font-size:12px;color:var(--sub);text-align:center}
+.foot a{color:var(--sub)}
+.nextbar{margin-top:18px;display:flex;gap:10px}
+@media (max-width:420px){.hero h1{font-size:21px}.tab{font-size:12px}.shead h1{font-size:21px}.logos img{height:15px;max-width:44px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#">開発<span>クエスト</span></a>
+  <div class="lv"><div class="lv-row"><span class="lv-name" id="lvName"></span><span id="lvXp"></span></div><div class="bar"><i id="lvBar"></i></div></div>
+  <a class="navbtn" href="#dex">図鑑</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<script src="data.js"></script>
+<script>
+(function(){
+var KEY="devquest.v1", S=window.STAGES, LV=window.LEVELS, app=document.getElementById("app");
+var st=load(), quizRun=null, lastXp=null;
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){o={}}
+  o.v=o.v||{};o.t=o.t||{};o.q=o.q||{};o.b=o.b||{};o.days=o.days||[];o.celebrated=o.celebrated||{};return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function touch(){var t=today();if(st.days.indexOf(t)<0){st.days.push(t)}save()}
+function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function streak(){var n=0,d=new Date();if(st.days.indexOf(dkey(d))<0)d.setDate(d.getDate()-1);while(st.days.indexOf(dkey(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stage(n){return S[n-1]}
+// 進み具合
+function vDone(s){return s.v.filter(function(v){return v.must}).every(function(v){return st.v[v.id]})}
+function vCount(s){return s.v.filter(function(v){return st.v[v.id]}).length}
+function tCount(s){return s.terms.filter(function(_,i){return st.t[s.n+"-"+i]}).length}
+function qBest(s){return st.q[s.n]||0}
+function qDone(s){return qBest(s)>=4}
+function bDone(s){return !!(st.b[s.n]&&st.b[s.n].done)}
+function cleared(s){return vDone(s)&&qDone(s)&&bDone(s)}
+function open(s){return s.n===1||st.open||cleared(stage(s.n-1))}
+function pct(s){var must=s.v.filter(function(v){return v.must});
+  var a=must.filter(function(v){return st.v[v.id]}).length/must.length, b=tCount(s)/s.terms.length, c=Math.min(qBest(s),4)/4, d=bDone(s)?1:0;
+  return Math.round((a*30+b*15+c*25+d*30))}
+function xpOf(s){var x=0;s.v.forEach(function(v){if(st.v[v.id])x+=20});x+=tCount(s)*5;x+=qBest(s)*10;if(bDone(s))x+=60;if(cleared(s))x+=50;return x}
+function xpAll(){return S.reduce(function(a,s){return a+xpOf(s)},0)}
+function level(x){var i=0;for(var k=0;k<LV.length;k++)if(x>=LV[k].xp)i=k;return i}
+function mins(s){var t=0;s.v.forEach(function(v){if(!v.must)return;var p=v.d.split(":").map(Number);t+=p.length===3?p[0]*60+p[1]:p[0]+p[1]/60});return Math.round((t+15)/5)*5}
+function current(){for(var i=0;i<S.length;i++)if(!cleared(S[i]))return S[i];return null}
+function logos(s){return '<span class="logos">'+s.logos.map(function(l){return '<img src="logos/'+l+'.svg" alt="'+l+'">'}).join("")+'</span>'}
+function toast(html){var o=document.querySelector(".toast");if(o)o.remove();var t=document.createElement("div");t.className="toast";t.innerHTML=html;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
+function header(){var x=xpAll(),i=level(x),nx=LV[i+1];
+  document.getElementById("lvName").textContent="Lv."+(i+1)+" "+LV[i].name;
+  document.getElementById("lvXp").textContent=x+(nx?" / "+nx.xp:"")+" XP";
+  document.getElementById("lvBar").style.width=(nx?Math.min(100,(x-LV[i].xp)/(nx.xp-LV[i].xp)*100):100)+"%";
+  if(lastXp!==null&&x>lastXp){var d=x-lastXp;toast("<b>+"+d+" XP</b>"+(level(x)>level(lastXp)?"　レベルアップ　Lv."+(i+1)+" "+esc(LV[i].name):""))}
+  lastXp=x}
+// ---------- ホーム ----------
+function home(){var done=S.filter(cleared).length,cur=current(),learned=S.reduce(function(a,s){return a+tCount(s)},0),total=S.reduce(function(a,s){return a+s.terms.length},0);
+  var h='<section class="hero"><h1>開発・インフラ・業界用語を<br>10ステージで学び直す</h1><p>ゴールは「自分で書ける」ではなく、AIや開発者が作ったものを自分の言葉で説明し、良し悪しを判断できること。</p>'+
+    '<div class="stats"><div class="stat"><b>'+done+'<small> / 10</small></b><small>クリア</small></div><div class="stat"><b>'+learned+'<small> / '+total+'</small></b><small>覚えた用語</small></div><div class="stat"><b>'+streak()+'<small> 日</small></b><small>連続</small></div></div>'+
+    (cur?'<a class="cta" href="#s'+cur.n+'">'+(xpAll()?'つづきから：':'はじめる：')+'ステージ'+cur.n+' '+esc(cur.title)+'</a>':'<a class="cta" href="#dex">全ステージクリア。図鑑で復習する</a>')+'</section>';
+  h+='<div class="how"><b>1ステージの進め方（30〜60分）</b><ol><li>動画を見る（必須は2〜3本）</li><li>用語カードを開いて「経営者にはこう言う」まで読む</li><li>クイズ5問で4問以上正解する</li><li>ボス戦：お題に自分の言葉で答えを書き、模範解答と比べる</li></ol></div>';
+  h+='<h2 class="sec">クエストマップ</h2><div class="map">';
+  S.forEach(function(s){var op=open(s),cl=cleared(s),isCur=cur&&cur.n===s.n&&op;
+    h+='<a class="node '+(cl?"cleared":op?(isCur?"current":""):"locked")+'" href="#s'+s.n+'">'+
+      '<div class="num"><small>STAGE</small>'+s.n+'</div><div class="nb"><h3>'+esc(s.title)+'</h3><p>'+esc(s.sub)+'</p>'+
+      '<div class="meta">'+(cl?'<span class="chip ok">クリア済み</span>':op?(isCur?'<span class="chip now">いまここ</span>':'<span class="chip">挑戦できる</span>'):'<span class="chip">前のステージをクリアで開放</span>')+
+      '<span class="chip">約'+mins(s)+'分</span><span class="chip">用語 '+s.terms.length+'</span>'+logos(s)+'</div>'+
+      (op&&!cl&&pct(s)>0?'<div class="mini"><i style="width:'+pct(s)+'%"></i></div>':'')+'</div></a>'});
+  h+='</div><h2 class="sec">そのほか</h2>'+
+    '<a class="node" href="#dex"><div class="num" style="font-size:15px">図鑑</div><div class="nb"><h3>用語図鑑</h3><p>全'+total+'語を検索。商談の前にさっと引く。</p></div></a>'+
+    '<div style="height:12px"></div><a class="node" href="#save"><div class="num" style="font-size:15px">設定</div><div class="nb"><h3>進み具合の引き継ぎ・設定</h3><p>スマホとPCで進み具合を移す。全ステージの開放もここ。</p></div></a>'+
+    '<p class="foot">進み具合はこの端末のブラウザに保存されます。動画は各YouTubeチャンネルの公開動画です。</p>';
+  app.innerHTML=h}
+// ---------- ステージ ----------
+function stageView(n,tab){var s=stage(n);if(!s){location.hash="";return}
+  if(!open(s)){app.innerHTML='<a class="back" href="#">← マップへ</a><div class="panel"><h3>まだ開放されていません</h3><p>ステージ'+(n-1)+'をクリアすると開きます。先に見たい場合は「設定」から全ステージを開放できます。</p><a class="btn" href="#s'+(n-1)+'">ステージ'+(n-1)+'へ</a></div>';return}
+  tab=tab||"video";
+  var tabs=[["video","動画",vCount(s)+"/"+s.v.length,vDone(s)],["terms","用語",tCount(s)+"/"+s.terms.length,tCount(s)===s.terms.length],["quiz","クイズ",qBest(s)+"/5",qDone(s)],["boss","ボス戦",bDone(s)?"撃破":"未",bDone(s)]];
+  var h='<a class="back" href="#">← マップへ</a><section class="shead"><div class="k">STAGE '+s.n+(cleared(s)?"　CLEAR":"")+'</div><h1>'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+'</p><div class="goal"><b>できるようになること：</b>'+esc(s.goal)+'</div>'+logos(s)+'</section>';
+  h+='<nav class="tabs">'+tabs.map(function(t){return '<a class="tab '+(t[0]===tab?"on ":"")+(t[3]?"done":"")+'" href="#s'+n+'/'+t[0]+'">'+t[1]+'<small>'+(t[3]?"済 ":"")+t[2]+'</small></a>'}).join("")+'</nav><div id="pane"></div>';
+  app.innerHTML=h;({video:pVideo,terms:pTerms,quiz:pQuiz,boss:pBoss}[tab]||pVideo)(s)}
+function nextBtn(s,to,label){return '<div class="nextbar"><a class="btn full" href="#s'+s.n+'/'+to+'">'+label+'</a></div>'}
+function pVideo(s){var p=document.getElementById("pane");
+  var h='<p class="lead">必須の動画を見たら「見た」を押す。おまけは時間がある時に。1.5倍速がおすすめ。</p>';
+  s.v.forEach(function(v){var w=st.v[v.id];
+    h+='<article class="vcard '+(w?"watched":"")+'"><button class="player" data-play="'+v.id+'" aria-label="再生"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt=""><span class="play"></span><span class="dur">'+v.d+'</span></button>'+
+    '<div class="vb"><span class="tag '+(v.must?"":"opt")+'">'+(v.must?"必須":"おまけ")+'</span><h4>'+esc(v.t)+'</h4><div class="ch">'+esc(v.ch)+'・'+v.d+'</div>'+
+    '<div class="vrow"><button class="btn sm '+(w?"ok":"")+'" data-watch="'+v.id+'">'+(w?"見た（済）":"見た")+'</button><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v.id+'">YouTubeで開く</a><span class="xp">+20 XP</span></div></div></article>'});
+  h+=nextBtn(s,"terms","つぎへ：用語カード");p.innerHTML=h;
+  p.onclick=function(e){var b=e.target.closest("[data-play]");if(b){var id=b.getAttribute("data-play");b.outerHTML='<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';return}
+    var w=e.target.closest("[data-watch]");if(w){var k=w.getAttribute("data-watch");if(st.v[k])delete st.v[k];else st.v[k]=1;touch();var on=!!st.v[k];w.className="btn sm "+(on?"ok":"");w.textContent=on?"見た（済）":"見た";w.closest(".vcard").className="vcard "+(on?"watched":"");header();updTabs(s);celebrate(s)}}}
+function termHtml(s,i,openIt){var t=s.terms[i],g=st.t[s.n+"-"+i];
+  return '<details class="term '+(g?"got":"")+'" '+(openIt?"open":"")+'><summary><span class="dot"></span><span class="tt"><b>'+esc(t.t)+'</b><span>'+esc(t.one)+'</span></span></summary>'+
+    '<div class="tbody"><dl class="kv"><dt>たとえると</dt><dd>'+esc(t.ex)+'</dd></dl><dl class="kv biz"><dt>経営者にはこう言う</dt><dd>'+esc(t.biz)+'</dd></dl>'+
+    '<button class="btn sm '+(g?"ok":"")+'" data-term="'+s.n+'-'+i+'">'+(g?"覚えた（済）":"覚えた")+'</button> <span class="xp">+5 XP</span></div></details>'}
+function pTerms(s){var p=document.getElementById("pane");
+  var h='<p class="lead">カードを開いて、たとえと「経営者にはこう言う」を声に出して読む。言えそうなら「覚えた」。</p>';
+  s.terms.forEach(function(_,i){h+=termHtml(s,i,false)});
+  h+=nextBtn(s,"quiz","つぎへ：クイズ5問");p.innerHTML=h;
+  p.onclick=function(e){var b=e.target.closest("[data-term]");if(!b)return;var k=b.getAttribute("data-term");if(st.t[k])delete st.t[k];else st.t[k]=1;touch();
+    var d=b.closest("details"),i=+k.split("-")[1];d.outerHTML=termHtml(s,i,!st.t[k]);header();updTabs(s);celebrate(s)}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pQuiz(s){var p=document.getElementById("pane");
+  if(!quizRun||quizRun.n!==s.n)quizRun={n:s.n,i:-1,score:0,order:null,picked:null};
+  var r=quizRun;
+  if(r.i===-1){p.innerHTML='<div class="qbox"><div class="qn">QUIZ</div><div class="qq">5問中4問以上の正解で合格。</div><p class="lead">これまでの最高：'+qBest(s)+' / 5'+(qDone(s)?"（合格済み）":"")+'</p><button class="btn full" id="qs">'+(qBest(s)?"もう一度挑戦する":"クイズを始める")+'</button><p class="note">1問正解ごとに +10 XP（最高点で計算）</p></div>'+(qDone(s)?nextBtn(s,"boss","つぎへ：ボス戦"):"");
+    document.getElementById("qs").onclick=function(){r.i=0;r.score=0;r.order=null;r.picked=null;pQuiz(s)};return}
+  if(r.i>=s.quiz.length){var pass=r.score>=4;if(r.score>(st.q[s.n]||0)){st.q[s.n]=r.score}touch();
+    p.innerHTML='<div class="qbox result"><div class="qn">RESULT</div><div class="big">'+r.score+'<small> / 5</small></div><p><b>'+(pass?"合格":"あと"+(4-r.score)+"問")+'</b></p><p class="lead">'+(pass?"ボス戦に進める。":"用語カードを見直して、もう一度。")+'</p>'+
+      (pass?'<a class="btn full" href="#s'+s.n+'/boss">つぎへ：ボス戦</a><div style="height:8px"></div>':'<a class="btn full ghost" href="#s'+s.n+'/terms">用語カードを見直す</a><div style="height:8px"></div>')+'<button class="btn full '+(pass?"ghost":"")+'" id="qr">もう一度</button></div>';
+    document.getElementById("qr").onclick=function(){pQuizStart(s)};header();updTabs(s);celebrate(s);return}
+  var q=s.quiz[r.i];if(!r.order)r.order=shuffle(q.a.map(function(_,k){return k}));
+  var h='<div class="qbox"><div class="qn">Q'+(r.i+1)+' / 5</div><div class="qq">'+esc(q.q)+'</div>';
+  r.order.forEach(function(k){var c="";if(r.picked!==null){c=k===q.c?"right":(k===r.picked?"wrong":"dim")}
+    h+='<button class="opt '+c+'" data-opt="'+k+'" '+(r.picked!==null?"disabled":"")+'>'+esc(q.a[k])+'</button>'});
+  if(r.picked!==null){var ok=r.picked===q.c;h+='<div class="fb '+(ok?"good":"bad")+'"><b>'+(ok?"正解":"不正解")+'</b>'+esc(q.why)+'</div><button class="btn full" id="qn">'+(r.i===s.quiz.length-1?"結果を見る":"次の問題")+'</button>'}
+  h+='</div>';p.innerHTML=h;
+  p.onclick=function(e){var b=e.target.closest("[data-opt]");if(b&&r.picked===null){r.picked=+b.getAttribute("data-opt");if(r.picked===q.c)r.score++;pQuiz(s);return}
+    if(e.target.id==="qn"){r.i++;r.order=null;r.picked=null;pQuiz(s);window.scrollTo({top:document.querySelector(".tabs").offsetTop-60})}}}
+function pQuizStart(s){quizRun={n:s.n,i:0,score:0,order:null,picked:null};pQuiz(s)}
+function pBoss(s){var p=document.getElementById("pane"),b=st.b[s.n]||(st.b[s.n]={text:"",shown:false,checks:[],done:false});
+  var parts=s.boss.q.split("\n\n"),qh='<p>'+esc(parts[0])+'</p>'+(parts[1]?'<pre>'+esc(parts.slice(1).join("\n\n"))+'</pre>':'');
+  var h='<div class="bossq"><div class="k">BOSS　30秒で説明せよ</div>'+qh+'</div>'+
+    '<textarea id="bt" placeholder="模範解答を見る前に、自分の言葉で書く。相手は社長。専門用語は言い換える。">'+esc(b.text)+'</textarea><div class="count"><span id="bc">'+b.text.length+'</span> 文字（30文字以上で模範解答を開ける）</div>';
+  if(!b.shown){h+='<button class="btn full gold" id="bs" '+(b.text.trim().length<30?"disabled":"")+'>書けた。模範解答と比べる</button>'}
+  else{h+='<div class="model"><h4>模範解答（一例）</h4>'+esc(s.boss.model)+'</div><div class="model"><h4>自分の答えを見直す（2つ以上でクリア）</h4>'+
+      s.boss.checks.map(function(c,i){return '<label class="check"><input type="checkbox" data-ck="'+i+'" '+(b.checks[i]?"checked":"")+'><span>'+esc(c)+'</span></label>'}).join("")+'</div>'+
+      '<div class="nextbar"><button class="btn full '+(b.done?"ok":"gold")+'" id="bd" '+(b.done||b.checks.filter(Boolean).length<2?"disabled":"")+'>'+(b.done?"撃破済み":"ボスを倒す（+60 XP）")+'</button></div>'+
+      '<div class="nextbar"><button class="btn full ghost" id="bcp">答えをコピーして、昌平君に添削を頼む</button></div><p class="note">Slackに貼ると、ズレている所と言い換えを返してもらえる。</p>'+
+      (cleared(s)&&s.n<S.length?'<div class="nextbar"><a class="btn full" href="#s'+(s.n+1)+'">つぎのステージへ</a></div>':'')}
+  p.innerHTML=h;
+  var ta=document.getElementById("bt");ta.oninput=function(){b.text=ta.value;document.getElementById("bc").textContent=b.text.length;var bs=document.getElementById("bs");if(bs)bs.disabled=b.text.trim().length<30;save()};
+  p.onclick=function(e){if(e.target.id==="bs"){b.shown=true;touch();pBoss(s)}
+    if(e.target.id==="bd"){b.done=true;touch();after(s,"boss")}
+    if(e.target.id==="bcp"){var txt="【開発クエスト ステージ"+s.n+" "+s.title+" ボス戦】\nお題："+s.boss.q+"\n\n自分の答え：\n"+b.text+"\n\n添削して。ズレている所と、経営者向けの言い換えを教えて。";
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast("コピーした")},function(){toast("コピーできなかった")})}};
+  p.onchange=function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-ck");if(c!==null&&c!==undefined){b.checks[+c]=e.target.checked;save();var bd=document.getElementById("bd");if(bd&&!b.done)bd.disabled=b.checks.filter(Boolean).length<2}}}
+function updTabs(s){var m=location.hash.match(/^#s(\d+)(?:\/(\w+))?/);if(!m)return;var cur=m[2]||"video";
+  var tabs=[["video",vCount(s)+"/"+s.v.length,vDone(s)],["terms",tCount(s)+"/"+s.terms.length,tCount(s)===s.terms.length],["quiz",qBest(s)+"/5",qDone(s)],["boss",bDone(s)?"撃破":"未",bDone(s)]];
+  document.querySelectorAll(".tab").forEach(function(el,i){el.className="tab "+(tabs[i][0]===cur?"on ":"")+(tabs[i][2]?"done":"");el.querySelector("small").textContent=(tabs[i][2]?"済 ":"")+tabs[i][1]})}
+function after(s,tab){header();stageView(s.n,tab);celebrate(s)}
+function celebrate(s){if(!cleared(s)||st.celebrated[s.n])return;st.celebrated[s.n]=1;save();header();
+  var last=s.n===S.length,o=document.createElement("div");o.className="ov";
+  o.innerHTML='<div class="ovc"><div class="medal">'+s.n+'</div><div class="k">STAGE CLEAR</div><h2>'+esc(s.title)+'</h2><p>'+(last?"全10ステージをクリア。開発者とも経営者とも、同じ言葉で話せる。":"ステージ"+(s.n+1)+"「"+esc(stage(s.n+1).title)+"」が開放された。")+'</p>'+
+    (last?'<a class="btn full" href="#dex" data-x>図鑑で復習する</a>':'<a class="btn full" href="#s'+(s.n+1)+'" data-x>つぎのステージへ</a>')+'<div style="height:8px"></div><button class="btn full ghost" data-x>とじる</button></div>';
+  o.onclick=function(e){if(e.target===o||e.target.hasAttribute("data-x"))o.remove()};document.body.appendChild(o)}
+// ---------- 図鑑 ----------
+function dex(){var h='<a class="back" href="#">← マップへ</a><section class="shead"><div class="k">DICTIONARY</div><h1>用語図鑑</h1><p class="sub">全ステージの用語を検索できる。緑の丸は「覚えた」もの。</p></section><input class="search" id="dq" placeholder="用語を検索（例：DNS、準委任、RAG）"><div id="dl"></div>';
+  app.innerHTML=h;var dl=document.getElementById("dl"),dq=document.getElementById("dq");
+  function draw(){var q=dq.value.trim().toLowerCase(),o="",hit=0;
+    S.forEach(function(s){var rows="";s.terms.forEach(function(t,i){if(q&&(t.t+t.one+t.ex+t.biz).toLowerCase().indexOf(q)<0)return;hit++;rows+=termHtml(s,i,!!q)});
+      if(rows)o+='<div class="dexh">STAGE '+s.n+'　'+esc(s.title)+'</div>'+rows});
+    dl.innerHTML=o||'<p class="lead">見つからなかった。別の言葉で試す。</p>'}
+  dq.oninput=draw;draw();
+  dl.onclick=function(e){var b=e.target.closest("[data-term]");if(!b)return;var k=b.getAttribute("data-term");if(st.t[k])delete st.t[k];else st.t[k]=1;touch();var p=k.split("-");b.closest("details").outerHTML=termHtml(stage(+p[0]),+p[1],true);header()}}
+// ---------- 設定 ----------
+function settings(){var code="";try{code=btoa(unescape(encodeURIComponent(JSON.stringify(st))))}catch(e){}
+  app.innerHTML='<a class="back" href="#">← マップへ</a><section class="shead"><div class="k">SETTINGS</div><h1>引き継ぎ・設定</h1><p class="sub">進み具合は端末ごとに保存される。別の端末へ移す時はコードを使う。</p></section><div style="height:14px"></div>'+
+    '<div class="panel"><h3>1. この端末のコードを写す</h3><textarea id="ex" readonly>'+esc(code)+'</textarea><button class="btn sm" id="cp">コードをコピー</button></div>'+
+    '<div class="panel"><h3>2. 別の端末で貼って読み込む</h3><textarea id="im" placeholder="コードを貼る"></textarea><button class="btn sm" id="ld">読み込む</button><p class="note" id="msg"></p></div>'+
+    '<div class="panel"><h3>全ステージを開放する</h3><p>順番を飛ばして先のステージを見たい時に。</p><button class="btn sm '+(st.open?"ok":"ghost")+'" id="op">'+(st.open?"開放中（押すと元に戻す）":"開放する")+'</button></div>'+
+    '<div class="panel"><h3>最初からやり直す</h3><p>この端末の進み具合を全部消す。</p><button class="btn sm ghost" id="rs">リセットする</button></div>';
+  document.getElementById("cp").onclick=function(){var t=document.getElementById("ex");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){toast("コピーした")},function(){toast("長押しでコピーして")})};
+  document.getElementById("ld").onclick=function(){try{var o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("im").value.trim()))));if(!o||typeof o!=="object")throw 0;localStorage.setItem(KEY,JSON.stringify(o));st=load();lastXp=null;header();toast("読み込んだ");location.hash=""}catch(e){document.getElementById("msg").textContent="コードを読み取れなかった。全部コピーできているか確かめる。"}};
+  document.getElementById("op").onclick=function(){st.open=!st.open;save();settings()};
+  var rs=document.getElementById("rs");rs.onclick=function(){if(rs.getAttribute("data-sure")){localStorage.removeItem(KEY);st=load();lastXp=null;header();location.hash="";toast("リセットした")}else{rs.setAttribute("data-sure","1");rs.textContent="本当に消す（もう一度押す）";rs.className="btn sm gold"}}}
+// ---------- ルーター ----------
+function route(){var h=location.hash.replace(/^#/,""),m=h.match(/^s(\d+)(?:\/(\w+))?$/);header();
+  if(m){if(!(quizRun&&quizRun.n===+m[1]&&m[2]==="quiz"))quizRun=null;stageView(+m[1],m[2])}else if(h==="dex")dex();else if(h==="save")settings();else home();
+  if(!route.keep)window.scrollTo(0,0);route.keep=false}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
